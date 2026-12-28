@@ -1,13 +1,4 @@
-/* =========================================================
-   Nass Food – Estilos globales
-   1. Tokens de diseño
-   2. Base y utilidades
-   3. Componentes (botón, tarjeta, formulario, toast)
-   4. Secciones
-   5. Responsive
-   ========================================================= */
 
-/* ---------- 1. Tokens de diseño ---------- */
 :root {
     /* Color */
     --color-primary: #174A7E;

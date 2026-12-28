@@ -1,0 +1,647 @@
+/* =========================================================
+   Nass Food – Estilos globales
+   1. Tokens de diseño
+   2. Base y utilidades
+   3. Componentes (botón, tarjeta, formulario, toast)
+   4. Secciones
+   5. Responsive
+   ========================================================= */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root {
+    /* Color */
+    --color-primary: #174A7E;
+    --color-primary-dark: #0B2948;
+    --color-primary-light: #27669B;
+    --color-heading: #12365C;
+    --color-text: #26384A;
+    --color-text-muted: #51657A;
+    --color-text-inverse: #FFFFFF;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #EAF3FC;
+    --color-surface-card: #F0F6FC;
+    --color-border: #6F8CA8;
+    --color-border-soft: #DCE8F3;
+    --color-error: #B3261E;
+    --color-error-bg: #FBEAE9;
+    --color-success: #1E6B3A;
+    --color-success-bg: #E6F4EA;
+
+    /* Tipografía */
+    --font-family: Arial, Helvetica, sans-serif;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.25rem;
+    --fs-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    --fs-3xl: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem);
+    --lh-tight: 1.2;
+    --lh-base: 1.6;
+
+    /* Espaciado */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    /* Forma */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(18, 54, 92, 0.08);
+    --shadow-md: 0 6px 18px rgba(18, 54, 92, 0.12);
+
+    /* Layout */
+    --container: 1100px;
+    --container-narrow: 680px;
+    --header-height: 64px;
+    --transition: 160ms ease;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + var(--space-4));
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 var(--space-3);
+    line-height: var(--lh-tight);
+    color: var(--color-heading);
+}
+
+h1 {
+    font-size: var(--fs-3xl);
+}
+
+h2 {
+    font-size: var(--fs-2xl);
+}
+
+h3 {
+    font-size: var(--fs-xl);
+}
+
+p {
+    margin: 0 0 var(--space-4);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+a:hover {
+    color: var(--color-primary-light);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+}
+
+.seccion {
+    padding-block: var(--space-7);
+}
+
+.seccion-alt {
+    background-color: var(--color-surface-alt);
+}
+
+.seccion-cabecera {
+    max-width: var(--container-narrow);
+    margin: 0 auto var(--space-6);
+    text-align: center;
+}
+
+.seccion-cabecera p {
+    color: var(--color-text-muted);
+    font-size: var(--fs-lg);
+}
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.skip-link:focus {
+    top: 0;
+    color: var(--color-text-inverse);
+}
+
+/* ---------- 3. Componentes ---------- */
+
+/* Botón */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    font: inherit;
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--color-text-inverse);
+    background-color: var(--color-primary);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.boton:hover {
+    color: var(--color-text-inverse);
+    background-color: var(--color-primary-dark);
+}
+
+.boton:active {
+    transform: translateY(1px);
+}
+
+.boton:focus-visible {
+    outline-color: var(--color-primary-dark);
+}
+
+.boton:disabled,
+.boton[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton-full {
+    width: 100%;
+}
+
+/* Tarjeta de especialidad */
+.contenedor-comidas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+}
+
+@media (min-width: 720px) {
+    .contenedor-comidas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.comida {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface-card);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.comida:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.comida img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    object-fit: cover;
+}
+
+.comida-cuerpo {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.comida h3 {
+    color: var(--color-primary);
+}
+
+.comida p {
+    color: var(--color-text-muted);
+}
+
+/* Formulario */
+.formulario {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+}
+
+.form-nota {
+    margin-bottom: var(--space-5);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.campo {
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.campo:last-of-type {
+    margin-bottom: var(--space-6);
+}
+
+.campo label,
+.campo legend {
+    display: block;
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-weight: bold;
+    color: var(--color-heading);
+}
+
+.requerido {
+    color: var(--color-error);
+}
+
+.campo-ayuda {
+    margin: var(--space-1) 0 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="tel"] {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.campo input::placeholder {
+    color: #6B7B8C;
+}
+
+.campo input:hover {
+    border-color: var(--color-primary-light);
+}
+
+.campo input:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(23, 74, 126, 0.25);
+}
+
+.campo input[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+.campo input[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.25);
+}
+
+.opciones {
+    display: grid;
+    gap: 0;
+    margin-inline: calc(var(--space-2) * -1);
+}
+
+.campo .opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: var(--space-2);
+    margin: 0;
+    font-weight: normal;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.campo .opcion:hover {
+    background-color: var(--color-surface-card);
+}
+
+.campo .opcion input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.campo-check .opcion {
+    margin-inline: calc(var(--space-2) * -1);
+}
+
+.campo-error {
+    display: none;
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-sm);
+    font-weight: bold;
+    color: var(--color-error);
+}
+
+.campo-error:not(:empty) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.campo-error:not(:empty)::before {
+    content: "!";
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    font-size: 0.75rem;
+    color: var(--color-text-inverse);
+    background-color: var(--color-error);
+    border-radius: 50%;
+}
+
+.form-mensaje {
+    display: none;
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+}
+
+.form-mensaje:not(:empty) {
+    display: block;
+}
+
+.form-mensaje-exito {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border-color: var(--color-success);
+}
+
+.form-mensaje-error {
+    color: var(--color-error);
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error);
+}
+
+.form-mensaje strong {
+    display: block;
+    margin-bottom: var(--space-1);
+}
+
+.form-mensaje p {
+    margin: 0;
+}
+
+/* Toast (aviso no bloqueante) */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-5);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: min(92vw, 420px);
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+    color: var(--color-text-inverse);
+    background-color: var(--color-heading);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transform: translate(-50%, 0);
+    animation: toast-entrada 240ms ease-out;
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+.toast p {
+    margin: 0;
+}
+
+.toast-cerrar {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--color-text-inverse);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.toast-cerrar:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.toast-cerrar:focus-visible {
+    outline-color: var(--color-text-inverse);
+}
+
+@keyframes toast-entrada {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* ---------- 4. Secciones ---------- */
+
+/* Hero */
+.presentacion {
+    text-align: center;
+    padding-block: var(--space-8);
+}
+
+.presentacion .contenedor {
+    max-width: var(--container-narrow);
+}
+
+.presentacion h1 {
+    margin-bottom: var(--space-3);
+}
+
+.presentacion-subtitulo {
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-xl);
+    font-weight: bold;
+    color: var(--color-primary-light);
+}
+
+.presentacion-texto {
+    margin-bottom: var(--space-6);
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+}
+
+/* Contacto */
+.contacto {
+    text-align: center;
+}
+
+.contacto-datos {
+    font-style: normal;
+}
+
+.contacto-lista {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-4);
+}
+
+.contacto-lista li {
+    padding: var(--space-5) var(--space-4);
+    background-color: var(--color-surface-card);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    overflow-wrap: anywhere;
+}
+
+.contacto-etiqueta {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: var(--fs-sm);
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.contacto-lista a {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contacto-lista a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    font-size: var(--fs-sm);
+    color: var(--color-text-inverse);
+    background-color: var(--color-heading);
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* ---------- 5. Responsive ---------- */
+@media (max-width: 640px) {
+    :root {
+        /* El header deja de ser sticky en móvil; el scroll-padding solo necesita un margen mínimo. */
+        --header-height: 0px;
+    }
+
+    .seccion {
+        padding-block: var(--space-6);
+    }
+
+    .presentacion {
+        padding-block: var(--space-7);
+    }
+
+    .formulario {
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .toast {
+        left: var(--space-4);
+        right: var(--space-4);
+        bottom: var(--space-4);
+        max-width: none;
+        transform: none;
+        animation: none;
+    }
+}

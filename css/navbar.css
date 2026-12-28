@@ -1,0 +1,112 @@
+/* =========================================================
+   Nass Food – Barra de navegación
+   ========================================================= */
+
+.topheader {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-soft);
+    box-shadow: var(--shadow-sm);
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-2) var(--space-4);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    font-size: var(--fs-lg);
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    color: var(--color-primary-dark);
+}
+
+.logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.menu a:hover {
+    color: var(--color-primary);
+    background-color: var(--color-surface-alt);
+}
+
+.menu a[aria-current="true"] {
+    color: var(--color-primary);
+    box-shadow: inset 0 -3px 0 var(--color-primary);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+@media (max-width: 640px) {
+    .topheader {
+        position: static;
+    }
+
+    .topnav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-1);
+        padding-block: var(--space-2);
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 0 var(--space-1);
+    }
+
+    .menu a {
+        min-height: 40px;
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--fs-sm);
+    }
+}

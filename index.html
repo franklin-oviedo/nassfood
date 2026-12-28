@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nass Food: hamburguesas, pizza y opciones saludables preparadas con dedicación. Regístrate y recibe nuestras promociones.">
+    <meta name="theme-color" content="#174A7E">
+
+    <title>Nass Food | Sabor y calidad</title>
+
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/navbar.css">
+
+</head>
+
+<body>
+
+    <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+    <header class="topheader">
+
+        <nav class="topnav" aria-label="Navegación principal">
+
+            <a href="#inicio" class="logo">
+
+                <img
+                height="44"
+                width="44"
+                src="https://media.istockphoto.com/id/1266953615/es/vector/authentic_cuisine-z-flag_circ_icon.jpg?s=612x612&w=0&k=20&c=BRNZ9wQx8P0pGN-LRJu_3xUhl_PszvJ3O-il3R5z_hE="
+                alt="">
+
+                <span>Nass Food</span>
+
+            </a>
+
+            <ul class="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Especialidades</a></li>
+                <li><a href="#suscripcion">Regístrate</a></li>
+                <li><a href="#contacto">Contáctanos</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main id="contenido">
+
+        <section id="inicio" class="seccion seccion-alt presentacion" aria-labelledby="inicio-titulo">
+
+            <div class="contenedor">
+
+                <h1 id="inicio-titulo">Bienvenido a Nass Food</h1>
+
+                <p class="presentacion-subtitulo">Disfruta cada momento con el mejor sabor.</p>
+
+                <p class="presentacion-texto">
+                    En Nass Food trabajamos para ofrecerte una experiencia
+                    diferente, con alimentos preparados con dedicación,
+                    ingredientes de calidad y un servicio pensado para ti.
+                </p>
+
+                <a href="#suscripcion" class="boton">
+                    Forma parte de Nass Food
+                </a>
+
+            </div>
+
+        </section>
+
+        <section id="menu" class="seccion seccion-menu" aria-labelledby="menu-titulo">
+
+            <div class="contenedor">
+
+                <div class="seccion-cabecera">
+
+                    <h2 id="menu-titulo">Conoce nuestras especialidades</h2>
+
+                    <p>
+                        Tenemos diferentes alternativas para acompañar
+                        tus momentos favoritos.
+                    </p>
+
+                </div>
+
+                <ul class="contenedor-comidas">
+
+                    <li class="comida">
+
+                        <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+                        alt="Hamburguesa clásica con queso, lechuga y tomate"
+                        width="600"
+                        height="400"
+                        loading="lazy">
+
+                        <div class="comida-cuerpo">
+
+                            <h3>Hamburguesa clásica</h3>
+
+                            <p>
+                                Una deliciosa combinación de carne,
+                                queso y vegetales frescos.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+                    <li class="comida">
+
+                        <img
+                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600"
+                        alt="Pizza tradicional recién horneada"
+                        width="600"
+                        height="400"
+                        loading="lazy">
+
+                        <div class="comida-cuerpo">
+
+                            <h3>Pizza tradicional</h3>
+
+                            <p>
+                                Una opción perfecta para compartir
+                                y disfrutar en cualquier ocasión.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+                    <li class="comida">
+
+                        <img
+                        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+                        alt="Bowl de ensalada con vegetales frescos"
+                        width="600"
+                        height="400"
+                        loading="lazy">
+
+                        <div class="comida-cuerpo">
+
+                            <h3>Selección saludable</h3>
+
+                            <p>
+                                Ingredientes frescos y una combinación
+                                equilibrada para tu alimentación.
+                            </p>
+
+                        </div>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+        <section id="suscripcion" class="seccion seccion-alt suscripcion" aria-labelledby="suscripcion-titulo">
+
+            <div class="contenedor">
+
+                <div class="seccion-cabecera">
+
+                    <h2 id="suscripcion-titulo">¡Queremos conocerte!</h2>
+
+                    <p>
+                        Regístrate en Nass Food y recibe novedades,
+                        promociones especiales y ofertas de nuestro menú.
+                    </p>
+
+                </div>
+
+                <form action="#" method="post" name="miformulario" id="formulario" class="formulario" novalidate>
+
+                    <p class="form-nota">
+                        Todos los campos marcados con <span class="requerido" aria-hidden="true">*</span> son obligatorios.
+                    </p>
+
+                    <div class="campo">
+
+                        <label for="nombre">
+                            Nombre completo <span class="requerido" aria-hidden="true">*</span>
+                        </label>
+
+                        <input
+                        type="text"
+                        name="nombre"
+                        id="nombre"
+                        autocomplete="name"
+                        required
+                        aria-required="true"
+                        aria-describedby="nombre-error"
+                        placeholder="Ej.: Ana Pérez">
+
+                        <p class="campo-error" id="nombre-error" aria-live="polite"></p>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="correo">
+                            Correo electrónico <span class="requerido" aria-hidden="true">*</span>
+                        </label>
+
+                        <input
+                        type="email"
+                        name="correo"
+                        id="correo"
+                        autocomplete="email"
+                        inputmode="email"
+                        required
+                        aria-required="true"
+                        aria-describedby="correo-error"
+                        placeholder="nombre@ejemplo.com">
+
+                        <p class="campo-error" id="correo-error" aria-live="polite"></p>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="telefono">
+                            Número de contacto <span class="requerido" aria-hidden="true">*</span>
+                        </label>
+
+                        <input
+                        type="tel"
+                        name="telefono"
+                        id="telefono"
+                        autocomplete="tel"
+                        inputmode="numeric"
+                        required
+                        aria-required="true"
+                        aria-describedby="telefono-ayuda telefono-error"
+                        placeholder="8095551234">
+
+                        <p class="campo-ayuda" id="telefono-ayuda">Solo números, sin espacios ni guiones.</p>
+
+                        <p class="campo-error" id="telefono-error" aria-live="polite"></p>
+
+                    </div>
+
+                    <fieldset class="campo" aria-describedby="comida-error">
+
+                        <legend>
+                            Selecciona tu opción favorita <span class="requerido" aria-hidden="true">*</span>
+                        </legend>
+
+                        <div class="opciones">
+
+                            <label class="opcion">
+                                <input type="radio" name="comida" value="Hamburguesas">
+                                <span>Hamburguesas</span>
+                            </label>
+
+                            <label class="opcion">
+                                <input type="radio" name="comida" value="Pizza">
+                                <span>Pizza</span>
+                            </label>
+
+                            <label class="opcion">
+                                <input type="radio" name="comida" value="Comida saludable">
+                                <span>Comida saludable</span>
+                            </label>
+
+                        </div>
+
+                        <p class="campo-error" id="comida-error" aria-live="polite"></p>
+
+                    </fieldset>
+
+                    <div class="campo campo-check">
+
+                        <label class="opcion" for="informacion">
+
+                            <input
+                            type="checkbox"
+                            name="informacion"
+                            id="informacion"
+                            value="Aceptado"
+                            required
+                            aria-required="true"
+                            aria-describedby="informacion-error">
+
+                            <span>
+                                Deseo recibir novedades y promociones. <span class="requerido" aria-hidden="true">*</span>
+                            </span>
+
+                        </label>
+
+                        <p class="campo-error" id="informacion-error" aria-live="polite"></p>
+
+                    </div>
+
+                    <button type="submit" class="boton boton-full">
+                        Enviar registro
+                    </button>
+
+                    <div id="form-mensaje" class="form-mensaje" role="status" aria-live="polite" tabindex="-1"></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <section id="contacto" class="seccion contacto" aria-labelledby="contacto-titulo">
+
+            <div class="contenedor">
+
+                <div class="seccion-cabecera">
+
+                    <h2 id="contacto-titulo">Estamos para servirte</h2>
+
+                    <p>
+                        Tu satisfacción es parte de nuestro compromiso.
+                        Comunícate con nosotros.
+                    </p>
+
+                </div>
+
+                <address class="contacto-datos">
+
+                    <ul class="contacto-lista">
+
+                        <li>
+                            <span class="contacto-etiqueta">Correo</span>
+                            <a href="mailto:chrispichardo5561@gmail.com">chrispichardo5561@gmail.com</a>
+                        </li>
+
+                        <li>
+                            <span class="contacto-etiqueta">Teléfono</span>
+                            <a href="tel:+18495401503">849-540-1503</a>
+                        </li>
+
+                        <li>
+                            <span class="contacto-etiqueta">Ubicación</span>
+                            <span>República Dominicana</span>
+                        </li>
+
+                    </ul>
+
+                </address>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 Nass Food. Calidad y sabor en cada entrega.
+        </p>
+
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+        <p id="toast-texto"></p>
+        <button type="button" class="toast-cerrar" id="toast-cerrar" aria-label="Cerrar aviso">&times;</button>
+    </div>
+
+    <script src="JS/main.js" defer></script>
+
+</body>
+
+</html>

@@ -172,8 +172,70 @@
         });
     }
 
+    /* ---------- Menú móvil ---------- */
+    var toggleMenu = document.querySelector(".menu-toggle");
+    var menuPrincipal = document.getElementById("menu-principal");
+    var textoToggle = toggleMenu ? toggleMenu.querySelector(".menu-toggle-texto") : null;
+
+    function aplicarMenu(abierto) {
+        if (!toggleMenu || !menuPrincipal) {
+            return;
+        }
+        toggleMenu.setAttribute("aria-expanded", abierto ? "true" : "false");
+        menuPrincipal.classList.toggle("is-open", abierto);
+        if (textoToggle) {
+            textoToggle.textContent = abierto ? "Cerrar menú" : "Abrir menú";
+        }
+    }
+
+    if (toggleMenu && menuPrincipal) {
+        toggleMenu.addEventListener("click", function () {
+            var abierto = toggleMenu.getAttribute("aria-expanded") !== "true";
+            aplicarMenu(abierto);
+            if (abierto) {
+                var primero = menuPrincipal.querySelector("a");
+                if (primero) {
+                    primero.focus();
+                }
+            }
+        });
+
+        menuPrincipal.addEventListener("click", function (event) {
+            if (event.target.closest("a")) {
+                aplicarMenu(false);
+            }
+        });
+
+        document.addEventListener("click", function (event) {
+            if (toggleMenu.getAttribute("aria-expanded") !== "true") {
+                return;
+            }
+            if (toggleMenu.contains(event.target) || menuPrincipal.contains(event.target)) {
+                return;
+            }
+            aplicarMenu(false);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && toggleMenu.getAttribute("aria-expanded") === "true") {
+                aplicarMenu(false);
+                toggleMenu.focus();
+            }
+        });
+
+        var vistaEscritorio = window.matchMedia("(min-width: 800px)");
+        function cerrarSiEscritorio(evento) {
+            if (evento.matches) {
+                aplicarMenu(false);
+            }
+        }
+        if (vistaEscritorio.addEventListener) {
+            vistaEscritorio.addEventListener("change", cerrarSiEscritorio);
+        }
+    }
+
     /* ---------- Resaltado de sección activa en el menú ---------- */
-    var enlacesMenu = Array.prototype.slice.call(document.querySelectorAll(".menu a[href^='#']"));
+    var enlacesMenu = Array.prototype.slice.call(document.querySelectorAll("a[data-seccion]"));
     var secciones = enlacesMenu
         .map(function (enlace) { return document.querySelector(enlace.getAttribute("href")); })
         .filter(Boolean);

@@ -1,112 +1,249 @@
-/* =========================================================
-   Nass Food – Barra de navegación
-   ========================================================= */
+/* Barra de navegación */
 
-.topheader {
+.site-header {
     position: sticky;
     top: 0;
     z-index: 50;
     background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-border-soft);
-    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-accent-bright);
 }
 
 .topnav {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-4);
     min-height: var(--header-height);
     max-width: var(--container);
     margin-inline: auto;
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2) clamp(1.25rem, 4vw, 2rem);
 }
 
 .logo {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-1);
-    border-radius: var(--radius-md);
-    color: var(--color-primary);
-    font-size: var(--fs-lg);
-    font-weight: bold;
+    min-width: 0;
+    color: var(--color-navy);
     text-decoration: none;
-    white-space: nowrap;
 }
 
 .logo:hover {
-    color: var(--color-primary-dark);
+    color: var(--color-navy);
 }
 
 .logo img {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    object-fit: cover;
+    width: 56px;
+    height: 56px;
+}
+
+.logo-texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.logo-nombre {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 640;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.logo-lema {
+    margin-top: 0.28rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    padding: 0;
+    color: var(--color-navy);
+    background: transparent;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.menu-toggle-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.menu-toggle-barras,
+.menu-toggle-barras::before,
+.menu-toggle-barras::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--color-navy);
+    position: relative;
+}
+
+.menu-toggle-barras::before,
+.menu-toggle-barras::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-toggle-barras::before {
+    top: -6px;
+}
+
+.menu-toggle-barras::after {
+    top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-barras {
+    background-color: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-barras::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-barras::after {
+    top: 0;
+    transform: rotate(-45deg);
 }
 
 .menu {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
+    display: none;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0.25rem 0 0.75rem;
+}
+
+.menu.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: var(--space-2) clamp(1.25rem, 4vw, 2rem) var(--space-4);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 16px 28px rgba(16, 36, 63, 0.08);
 }
 
 .menu a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-md);
+    min-height: 48px;
+    padding: var(--space-2) 0;
     color: var(--color-text);
-    font-weight: bold;
+    font-weight: 600;
     text-decoration: none;
-    transition: color var(--transition), background-color var(--transition);
 }
 
 .menu a:hover {
-    color: var(--color-primary);
-    background-color: var(--color-surface-alt);
+    color: var(--color-accent);
 }
 
-.menu a[aria-current="true"] {
-    color: var(--color-primary);
-    box-shadow: inset 0 -3px 0 var(--color-primary);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
+.menu a[aria-current="true"]:not(.boton) {
+    color: var(--color-accent);
+    box-shadow: inset 0 -2px 0 var(--color-accent-bright);
 }
 
-@media (max-width: 640px) {
-    .topheader {
+.menu a.boton {
+    color: var(--color-text-inverse);
+    padding: 0.4rem 0.95rem;
+}
+
+.menu a.boton:hover,
+.menu a.boton:focus-visible {
+    color: var(--color-text-inverse);
+    background-color: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+}
+
+.menu a.boton[aria-current="true"] {
+    box-shadow: inset 0 -3px 0 #f0c48a;
+}
+
+.menu .boton {
+    margin-top: var(--space-2);
+}
+
+@media (min-width: 800px) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .menu,
+    .menu.is-open {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
         position: static;
-    }
-
-    .topnav {
-        flex-direction: column;
-        align-items: stretch;
-        gap: var(--space-1);
-        padding-block: var(--space-2);
-    }
-
-    .logo {
-        justify-content: center;
-    }
-
-    .logo img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .menu {
-        justify-content: center;
-        gap: 0 var(--space-1);
+        gap: var(--space-1) var(--space-4);
+        margin-left: auto;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
     }
 
     .menu a {
-        min-height: 40px;
-        padding: var(--space-2) var(--space-3);
-        font-size: var(--fs-sm);
+        min-height: 44px;
+        padding: var(--space-2) 0;
     }
+
+    .menu .boton {
+        margin-top: 0;
+        margin-left: var(--space-2);
+    }
+}
+
+@media (max-width: 380px) {
+    .logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo-nombre {
+        font-size: 1.25rem;
+    }
+}
+
+.logo-footer img {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-cream);
+    border-radius: 50%;
+}
+
+.logo-footer .logo-nombre {
+    color: var(--color-cream);
+    font-size: 1.35rem;
+}
+
+.logo-footer .logo-lema {
+    color: #f0c48a;
+}
+
+.logo-footer:hover .logo-nombre {
+    color: #ffffff;
 }
